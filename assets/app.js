@@ -64,7 +64,7 @@ const stats = [
   [real.length, "مشروع برقم تشغيل"],
   [real.filter(p => p.status === "building").length, "نبنيها الحين", true],
   [real.filter(p => p.status === "built").length, "انبنت"],
-  [C.links.length, "منصات بنفس الاسم"],
+  [C.links.filter(l => l.url).length, "منصات بنفس الاسم"],
 ];
 $("#stats").innerHTML = stats.map(([n, l, v]) => `<div class="stat rv ${v ? "v" : ""}"><b data-n="${n}">0</b><span>${l}</span></div>`).join("");
 
@@ -147,7 +147,7 @@ if (partners.length && $("#partners")) {
   $("#partners").innerHTML = `<div class="lab rv" style="margin-top:80px">طلبوا منا <span class="mono">BUILT FOR</span></div>
     <div class="prow rv">${partners.map(p => `<a class="ptile" href="${esc(p.partner.url || "#" + p.code)}" target="_blank" rel="noopener">
       <img src="${esc(p.partner.logo)}" alt="شعار ${esc(p.partner.name)}" loading="lazy">
-      <span><b>${esc(p.partner.name)}</b><small>طلبوا <span class="mono">${esc(p.code)}</span> ${esc(p.ar)}</small></span></a>`).join("")}
+      <span><b>${esc(p.partner.name)}</b><small>طلبوا مشروع <bdi class="mono">${esc(p.code)}</bdi></small></span></a>`).join("")}
       <a class="ptile next" href="#contact"><span class="plus">+</span><span><b>مكانك هنا</b><small>عندك شي ناقص؟ نبنيه لك</small></span></a></div>`;
 }
 

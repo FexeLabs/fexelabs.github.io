@@ -326,3 +326,5 @@ footer .row a:hover{color:var(--fg)}
 .ptile.next{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:18px}
 .ptile .plus{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;font-size:2rem;color:var(--ev);box-shadow:inset 0 0 0 1.5px var(--line);flex:none}
 @media(max-width:640px){.pbox img{width:64px;height:64px}}
+.bar a.home{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+@media(max-width:640px){.lrow b small{display:block;margin:2px 0 0}}
