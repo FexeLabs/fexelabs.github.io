@@ -177,7 +177,7 @@ if (partners.length && $("#partners")) {
     <div class="prow rv">${partners.map(p => `<a class="ptile" href="${esc(p.partner.url || "#" + p.code)}" target="_blank" rel="noopener">
       <img src="${esc(p.partner.logo)}" alt="${t("شعار ", "")}${esc(p.partner.name)}${t("", " logo")}" loading="lazy">
       <span><b>${esc(p.partner.name)}</b><small>${t("طلبوا مشروع", "Requested project")} <bdi class="mono">${esc(p.code)}</bdi></small></span></a>`).join("")}
-      <a class="ptile next" href="#contact"><span class="plus">+</span><span><b>${t("مكانك هنا", "Your spot here")}</b><small>${t("عندك شي ناقص؟ نبنيه لك", "Missing something? We'll build it")}</small></span></a></div>`;
+      <a class="ptile next" href="#contact"><span class="plus">+</span><span><b>${t("مكانك هنا", "Your spot here")}</b><small>${t("عندك شيء ناقص؟ نبنيه لك", "Missing something? We'll build it")}</small></span></a></div>`;
 }
 
 const types = ["all", ...new Set(P.map(p => p.type).filter(t => TYPES[t]))];
@@ -232,7 +232,7 @@ document.addEventListener("click", async e => {
   const p = P.find(x => x.code === s.dataset.share), url = location.origin + location.pathname + (EN ? "?lang=en" : "") + "#" + p.code;
   try {
     if (navigator.share) await navigator.share({ title: `${p.title} · F.exe Labs`, text: p.summary, url });
-    else { await navigator.clipboard.writeText(url); toast(t("انسخ رابط المشروع", "Project link copied")); }
+    else { await navigator.clipboard.writeText(url); toast(t("انتسخ رابط المشروع", "Project link copied")); }
   } catch (err) {}
 });
 document.addEventListener("click", e => {
