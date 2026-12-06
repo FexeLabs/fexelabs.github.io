@@ -125,6 +125,7 @@ $("#pgrid").innerHTML = order.map((p, i) => `
     <div class="body">
       <div class="top"><span class="mono">${esc(p.code)}</span>${st(p.status)}</div>
       <h3>${esc(p.ar)}<small>${esc(p.name)}</small></h3>
+      ${p.partner ? `<span class="pby"><img src="${esc(p.partner.logo)}" alt="" loading="lazy"><span><small>بطلب من</small>${esc(p.partner.name)}</span></span>` : ""}
       ${p.images && p.images.length ? (p.featured ? `<div class="thumbs">${p.images.map(im => `<img src="${esc(im.src)}" alt="" loading="lazy">`).join("")}</div>` : `<span class="pics">${p.images.length} صور داخل المشروع</span>`) : ""}
       <p>${esc(p.summary)}</p>
       ${p.status === "building" && p.progress ? `<div class="pbar"><i data-w="${+p.progress}"></i></div>` : ""}
@@ -132,6 +133,23 @@ $("#pgrid").innerHTML = order.map((p, i) => `
       <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
     </div>
   </button>`).join("");
+
+/* partners: whoever asked us to build something */
+function partnerBox(pa){
+  return `<div class="pbox">
+    <img src="${esc(pa.logo)}" alt="شعار ${esc(pa.name)}">
+    <div><small>بطلب من</small><b>${esc(pa.name)}</b><p>${esc(pa.about || "")}</p>
+      <div class="pl">${pa.url ? `<a href="${esc(pa.url)}" target="_blank" rel="noopener">متجرهم ↗</a>` : ""}${pa.instagram ? `<a href="${esc(pa.instagram)}" target="_blank" rel="noopener">إنستقرام ↗</a>` : ""}</div></div>
+  </div>`;
+}
+const partners = P.filter(p => p.partner);
+if (partners.length && $("#partners")) {
+  $("#partners").innerHTML = `<div class="lab rv" style="margin-top:80px">طلبوا منا <span class="mono">BUILT FOR</span></div>
+    <div class="prow rv">${partners.map(p => `<a class="ptile" href="${esc(p.partner.url || "#" + p.code)}" target="_blank" rel="noopener">
+      <img src="${esc(p.partner.logo)}" alt="شعار ${esc(p.partner.name)}" loading="lazy">
+      <span><b>${esc(p.partner.name)}</b><small>طلبوا <span class="mono">${esc(p.code)}</span> ${esc(p.ar)}</small></span></a>`).join("")}
+      <a class="ptile next" href="#contact"><span class="plus">+</span><span><b>مكانك هنا</b><small>عندك شي ناقص؟ نبنيه لك</small></span></a></div>`;
+}
 
 const types = ["all", ...new Set(P.map(p => p.type).filter(t => TYPES[t]))];
 $("#filters").innerHTML = types.map(t => `<button class="chip ${t === "all" ? "on" : ""}" data-f="${t}">${TYPES[t]}<span class="mono">${t === "all" ? P.length : P.filter(p => p.type === t).length}</span></button>`).join("");
@@ -158,6 +176,7 @@ function openP(i){
       <h3 id="mTitle">${esc(p.ar)} <span class="mono" style="font-size:.5em;color:var(--mut)">${esc(p.name)}</span></h3>
       ${p.tagline ? `<p class="tagl">${esc(p.tagline)}</p>` : ""}
       <p class="sub" style="max-width:none">${esc(p.summary)}</p>
+      ${p.partner ? partnerBox(p.partner) : ""}
       ${p.images && p.images.length ? `<div class="gal">${p.images.map(im => `<figure><a href="${esc(im.src)}" target="_blank" rel="noopener"><img src="${esc(im.src)}" alt="${esc(im.caption || p.ar)}" loading="lazy"></a>${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ""}</figure>`).join("")}</div>${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}` : ""}
       ${p.status === "building" && p.progress ? `<div class="pbar" style="height:6px;margin-top:14px"><i style="width:${+p.progress}%"></i></div><div class="mono" style="color:var(--mut);font-size:.8rem;margin-top:6px;text-align:right">${+p.progress}%</div>` : ""}
       ${p.details.length ? `<ul>${p.details.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
