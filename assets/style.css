@@ -288,3 +288,13 @@ footer .row a:hover{color:var(--fg)}
 @keyframes cardf{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(3deg) translateY(-4px)}}
 .dash{animation:dash 6s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-150}}
+
+/* ---------- gallery, tagline, share */
+#modal .tagl{font-size:1.15rem;font-weight:600;color:var(--ev);margin:-4px 0 6px}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -28px 0;padding:0 28px 8px;scrollbar-width:thin}
+.gal figure{scroll-snap-align:center}
+.gal img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--bg)}
+.gal figcaption{color:var(--mut);font-size:.86rem;margin-top:8px}
+#modal .note{color:var(--mut);font-size:.8rem;margin-top:6px;opacity:.8}
+.pics{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--ev);font-weight:600}
+.pics:before{content:"";width:12px;height:9px;border:1.6px solid var(--ev);border-radius:2px}

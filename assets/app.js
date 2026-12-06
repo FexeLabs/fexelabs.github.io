@@ -125,6 +125,7 @@ $("#pgrid").innerHTML = order.map((p, i) => `
     <div class="body">
       <div class="top"><span class="mono">${esc(p.code)}</span>${st(p.status)}</div>
       <h3>${esc(p.ar)}<small>${esc(p.name)}</small></h3>
+      ${p.images && p.images.length ? `<span class="pics">${p.images.length} صور داخل المشروع</span>` : ""}
       <p>${esc(p.summary)}</p>
       ${p.status === "building" && p.progress ? `<div class="pbar"><i data-w="${+p.progress}"></i></div>` : ""}
       ${p.featured && p.specs.length ? `<div class="specs">${p.specs.slice(0, 6).map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
@@ -155,16 +156,37 @@ function openP(i){
     <div class="in">
       <div class="top" style="display:flex;justify-content:space-between;color:var(--mut)"><span class="mono">${esc(p.code)}</span>${st(p.status)}</div>
       <h3 id="mTitle">${esc(p.ar)} <span class="mono" style="font-size:.5em;color:var(--mut)">${esc(p.name)}</span></h3>
+      ${p.tagline ? `<p class="tagl">${esc(p.tagline)}</p>` : ""}
       <p class="sub" style="max-width:none">${esc(p.summary)}</p>
+      ${p.images && p.images.length ? `<div class="gal">${p.images.map(im => `<figure><a href="${esc(im.src)}" target="_blank" rel="noopener"><img src="${esc(im.src)}" alt="${esc(im.caption || p.ar)}" loading="lazy"></a>${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ""}</figure>`).join("")}</div>${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}` : ""}
       ${p.status === "building" && p.progress ? `<div class="pbar" style="height:6px;margin-top:14px"><i style="width:${+p.progress}%"></i></div><div class="mono" style="color:var(--mut);font-size:.8rem;margin-top:6px;text-align:right">${+p.progress}%</div>` : ""}
       ${p.details.length ? `<ul>${p.details.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
       ${p.specs.length ? `<div class="specs">${p.specs.map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
-      <div style="display:flex;flex-wrap:wrap;gap:10px">${p.links.map(l => `<a class="btn" href="${esc(l.url)}" ${l.url.startsWith("#") ? "data-close" : 'target="_blank" rel="noopener"'}>${esc(l.label)}</a>`).join("")}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">${p.links.map(l => `<a class="btn" href="${esc(l.url)}" ${l.url.startsWith("#") ? "data-close" : 'target="_blank" rel="noopener"'}>${esc(l.label)}</a>`).join("")}${p.code.includes("?") ? "" : `<button class="btn ghost" data-share="${esc(p.code)}">شارك المشروع</button>`}</div>
     </div>`;
-  modal.classList.add("on"); document.body.style.overflow = "hidden";
+  modal.classList.add("on"); document.body.style.overflow = "hidden"; sheet.scrollTop = 0;
   sheet.querySelector(".x").focus();
+  if (!p.code.includes("?")) history.replaceState(null, "", "#" + p.code);
 }
-function closeP(){ modal.classList.remove("on"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+function closeP(){
+  if (!modal.classList.contains("on")) return;
+  modal.classList.remove("on"); document.body.style.overflow = "";
+  if (/^#F\./.test(location.hash)) history.replaceState(null, "", "#projects");
+  if (lastFocus) lastFocus.focus();
+}
+function openFromHash(){
+  const code = decodeURIComponent(location.hash.slice(1)).toUpperCase(), i = P.findIndex(p => p.code.toUpperCase() === code);
+  if (i >= 0) { $("#projects").scrollIntoView(); openP(i); }
+}
+addEventListener("hashchange", openFromHash);
+document.addEventListener("click", async e => {
+  const s = e.target.closest("[data-share]"); if (!s) return;
+  const p = P.find(x => x.code === s.dataset.share), url = location.origin + location.pathname + "#" + p.code;
+  try {
+    if (navigator.share) await navigator.share({ title: `${p.ar} · F.exe Labs`, text: p.summary, url });
+    else { await navigator.clipboard.writeText(url); toast("انسخ رابط المشروع"); }
+  } catch (err) {}
+});
 document.addEventListener("click", e => {
   const c = e.target.closest(".pc, .lrow"); if (c) { openP(+c.dataset.i); return; }
   if (e.target.closest("[data-close]")) closeP();
@@ -395,5 +417,5 @@ $$(".tab").forEach(b => b.addEventListener("click", () => start(b.dataset.g)));
 start("dot");
 
 /* =================== GO =================== */
-boot(() => { document.body.classList.remove("booting"); document.body.classList.add("ready"); });
+boot(() => { document.body.classList.remove("booting"); document.body.classList.add("ready"); openFromHash(); });
 })();
