@@ -21,19 +21,25 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
+<script>
+/* Arabic is the default. English only when the visitor picks it (?lang=en or the EN button). */
+(function(){var q=new URLSearchParams(location.search).get("lang"),l=null;try{l=localStorage.getItem("fexe-lang")}catch(e){}
+var en=q?q==="en":l==="en";if(en){var h=document.documentElement;h.lang="en";h.dir="ltr";document.title="F.exe Labs · Build what's missing"}
+if(q){try{localStorage.setItem("fexe-lang",q==="en"?"en":"ar")}catch(e){}}})();
+</script>
 </head>
 <body class="booting">
 
 <div id="boot" aria-hidden="true">
   <div><pre id="bootText"></pre><div class="bar2"><i id="bootBar"></i></div></div>
-  <div class="skip">اضغط للتخطي</div>
+  <div class="skip" data-en="Click to skip">اضغط للتخطي</div>
 </div>
 <div id="cur"></div>
 <div id="prog"></div>
 
 <header class="bar" id="bar">
   <a href="#top" class="home" aria-label="F.exe Labs"><img src="assets/logo.svg" alt="F.exe Labs"></a>
-  <nav><a href="#links">حساباتنا</a><a href="#projects">مشاريعنا</a><a href="#make">وش نصنع</a><a href="#play">العب</a><a href="#contact">تواصل</a></nav>
+  <div class="right"><nav><a href="#links" data-en="Links">حساباتنا</a><a href="#projects" data-en="Projects">مشاريعنا</a><a href="#make" data-en="What we make">وش نصنع</a><a href="#play" data-en="Play">العب</a><a href="#contact" data-en="Contact">تواصل</a></nav><button class="lang" id="lang" type="button" lang="en" aria-label="English">EN</button></div>
 </header>
 
 <main id="top">
@@ -43,11 +49,11 @@
   <canvas id="grid" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <h1 id="h1">نصنع أي شيء ناقص<span class="sq"></span></h1>
-      <p class="sub">فريق سعودي يحوّل الأفكار لأشياء تشتغل: تطبيقات، ألعاب، إلكترونيات، طباعة ثلاثية الأبعاد، ونماذج أولية.</p>
+      <h1 id="h1" data-en='We build anything missing<span class="sq"></span>'>نصنع أي شيء ناقص<span class="sq"></span></h1>
+      <p class="sub" data-en="A Saudi team turning ideas into things that work: apps, games, electronics, 3D printing, and prototypes.">فريق سعودي يحوّل الأفكار لأشياء تشتغل: تطبيقات، ألعاب، إلكترونيات، طباعة ثلاثية الأبعاد، ونماذج أولية.</p>
       <div class="cta">
-        <a class="btn mag" href="#projects">شوف مشاريعنا</a>
-        <a class="btn ghost mag" href="#links">تابعنا</a>
+        <a class="btn mag" href="#projects" data-en="See our projects">شوف مشاريعنا</a>
+        <a class="btn ghost mag" href="#links" data-en="Follow us">تابعنا</a>
       </div>
     </div>
     <div class="tilt">
@@ -66,9 +72,9 @@
 <!-- ================= LINKS ================= -->
 <section id="links">
   <div class="wrap">
-    <div class="lab rv">حساباتنا</div>
-    <h2 class="rv">كل F.exe Labs في مكان واحد.</h2>
-    <p class="sub rv">نفس الاسم في كل منصة. اختر المكان اللي يناسبك وتابع وش ننبني.</p>
+    <div class="lab rv" data-en="Links">حساباتنا</div>
+    <h2 class="rv" data-en="All of F.exe Labs in one place.">كل F.exe Labs في مكان واحد.</h2>
+    <p class="sub rv" data-en="Same name on every platform. Pick yours and follow what we're building.">نفس الاسم في كل منصة. اختر المكان اللي يناسبك وتابع وش ننبني.</p>
     <div class="links" id="linkList"></div>
   </div>
 </section>
@@ -76,9 +82,9 @@
 <!-- ================= ABOUT + STATS ================= -->
 <section id="about">
   <div class="wrap">
-    <div class="lab rv">من نحن</div>
-    <h2 class="rv">مو شركة تقنية.<br>ورشة تصنع أي شيء.</h2>
-    <p class="sub rv">ما نحصر نفسنا في مجال واحد. اللي يجمع شغلنا طريقة تفكير: نلقى الشيء الناقص، نجرّب الممكن، ونبنيه لين يشتغل. وكل مشروع ياخذ رقم تشغيل خاص فيه.</p>
+    <div class="lab rv" data-en="About">من نحن</div>
+    <h2 class="rv" data-en="Not a tech company.<br>A workshop that builds anything.">مو شركة تقنية.<br>ورشة تصنع أي شيء.</h2>
+    <p class="sub rv" data-en="We don't box ourselves into one field. What ties our work together is a way of thinking: find what's missing, try what's possible, and build it until it works. Every project gets its own run code.">ما نحصر نفسنا في مجال واحد. اللي يجمع شغلنا طريقة تفكير: نلقى الشيء الناقص، نجرّب الممكن، ونبنيه لين يشتغل. وكل مشروع ياخذ رقم تشغيل خاص فيه.</p>
     <div class="stats" id="stats"></div>
   </div>
 </section>
@@ -86,13 +92,13 @@
 <!-- ================= PROJECTS ================= -->
 <section id="projects">
   <div class="wrap">
-    <div class="lab rv">مشاريعنا</div>
-    <h2 class="rv">وش ننبني الحين.</h2>
-    <p class="sub rv">كل مشروع له رقم وحالة: <span class="st"><i class="sq missing"></i>ناقص</span> فكرة، <span class="st"><i class="sq building"></i>نبني</span> شغّالين عليه، <span class="st"><i class="sq built"></i>انبنى</span> جاهز.</p>
+    <div class="lab rv" data-en="Projects">مشاريعنا</div>
+    <h2 class="rv" data-en="What we're building now.">وش ننبني الحين.</h2>
+    <p class="sub rv" data-en='Every project has a code and a status: <span class="st"><i class="sq missing"></i>Missing</span> an idea, <span class="st"><i class="sq building"></i>Building</span> in progress, <span class="st"><i class="sq built"></i>Built</span> done.'>كل مشروع له رقم وحالة: <span class="st"><i class="sq missing"></i>ناقص</span> فكرة، <span class="st"><i class="sq building"></i>نبني</span> شغّالين عليه، <span class="st"><i class="sq built"></i>انبنى</span> جاهز.</p>
     <div class="filters" id="filters"></div>
     <div class="pgrid" id="pgrid"></div>
     <div id="partners"></div>
-    <div class="lab rv" style="margin-top:80px">سجل التشغيل <span class="mono">RUN LOG</span></div>
+    <div class="lab rv" style="margin-top:80px" data-en="Run log">سجل التشغيل <span class="mono">RUN LOG</span></div>
     <div class="log rv" id="log"></div>
   </div>
 </section>
@@ -100,15 +106,15 @@
 <!-- ================= MAKE ================= -->
 <section id="make">
   <div class="wrap">
-    <div class="lab rv">وش نصنع</div>
-    <h2 class="rv">مو مجال واحد.<br>طريقة تفكير وحدة.</h2>
+    <div class="lab rv" data-en="What we make">وش نصنع</div>
+    <h2 class="rv" data-en="Not one field.<br>One way of thinking.">مو مجال واحد.<br>طريقة تفكير وحدة.</h2>
     <div class="make">
-      <div class="mk rv"><div class="ic app"><div class="ph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><h3>تطبيقات</h3><p>لأندرويد وويندوز، تحل مشاكل يومية ببساطة.</p></div></div>
-      <div class="mk rv"><div class="ic game"><b></b><i></i><u></u></div><div><h3>ألعاب</h3><p>من تطويرنا، تنلعب وتنعدّل وتكبر مع مجتمعها.</p></div></div>
-      <div class="mk rv"><div class="ic ele"><s></s><b></b><i></i></div><div><h3>إلكترونيات</h3><p>أجهزة وروبوتات تجمع العتاد والبرمجة.</p></div></div>
-      <div class="mk rv"><div class="ic prt"><i></i><i></i><i></i><i></i><b></b></div><div><h3>طباعة ثلاثية الأبعاد</h3><p>قطع ومجسّمات وأدوات، نصممها ونطبعها.</p></div></div>
-      <div class="mk rv"><div class="ic pro"><i></i><i></i></div><div><h3>نماذج أولية</h3><p>نحوّل فكرة مشروعك لنموذج حقيقي يشتغل.</p></div></div>
-      <div class="mk rv"><div class="ic rec"><i></i><span>REC</span></div><div><h3>محتوى صناعة</h3><p>نصوّر كل شيء، حتى اللي يخرب.</p></div></div>
+      <div class="mk rv"><div class="ic app"><div class="ph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><h3 data-en="Apps">تطبيقات</h3><p data-en="For Android and Windows, solving everyday problems simply.">لأندرويد وويندوز، تحل مشاكل يومية ببساطة.</p></div></div>
+      <div class="mk rv"><div class="ic game"><b></b><i></i><u></u></div><div><h3 data-en="Games">ألعاب</h3><p data-en="Made by us: play them, mod them, and watch them grow with their community.">من تطويرنا، تنلعب وتنعدّل وتكبر مع مجتمعها.</p></div></div>
+      <div class="mk rv"><div class="ic ele"><s></s><b></b><i></i></div><div><h3 data-en="Electronics">إلكترونيات</h3><p data-en="Devices and robots where hardware meets code.">أجهزة وروبوتات تجمع العتاد والبرمجة.</p></div></div>
+      <div class="mk rv"><div class="ic prt"><i></i><i></i><i></i><i></i><b></b></div><div><h3 data-en="3D printing">طباعة ثلاثية الأبعاد</h3><p data-en="Parts, models and tools that we design and print.">قطع ومجسّمات وأدوات، نصممها ونطبعها.</p></div></div>
+      <div class="mk rv"><div class="ic pro"><i></i><i></i></div><div><h3 data-en="Prototypes">نماذج أولية</h3><p data-en="We turn your project idea into a real prototype that works.">نحوّل فكرة مشروعك لنموذج حقيقي يشتغل.</p></div></div>
+      <div class="mk rv"><div class="ic rec"><i></i><span>REC</span></div><div><h3 data-en="Making-of content">محتوى صناعة</h3><p data-en="We film everything, even what breaks.">نصوّر كل شيء، حتى اللي يخرب.</p></div></div>
     </div>
   </div>
 </section>
@@ -116,13 +122,13 @@
 <!-- ================= PROCESS ================= -->
 <section id="process">
   <div class="wrap">
-    <div class="lab rv">كيف نشتغل</div>
-    <h2 class="rv">كل مشروع يمر بنفس الطريق.</h2>
+    <div class="lab rv" data-en="How we work">كيف نشتغل</div>
+    <h2 class="rv" data-en="Every project takes the same path.">كل مشروع يمر بنفس الطريق.</h2>
     <div class="proc">
-      <div class="ps rv"><span class="mono">01</span><i class="sq missing"></i><h3>نلقى الناقص</h3><p>مشكلة يومية، فكرة مجنونة، أو شيء تمنينا لو موجود.</p></div>
-      <div class="ps rv"><span class="mono">02</span><i class="sq building"></i><h3>نجرّب الممكن</h3><p>نصمم، نطبع، نبرمج، ونخرب أكثر من مرة.</p></div>
-      <div class="ps rv"><span class="mono">03</span><i class="sq built"></i><h3>نبنيه لين يشتغل</h3><p>ما نوقف عند «تقريبًا». لازم يشتغل فعلًا.</p></div>
-      <div class="ps rv"><span class="mono">04</span><i class="sq built"></i><h3>ننشره ونوثّقه</h3><p>ياخذ رقم تشغيل، ونشارك قصته كاملة معكم.</p></div>
+      <div class="ps rv"><span class="mono">01</span><i class="sq missing"></i><h3 data-en="Find what's missing">نلقى الناقص</h3><p data-en="An everyday problem, a crazy idea, or something we wished existed.">مشكلة يومية، فكرة مجنونة، أو شيء تمنينا لو موجود.</p></div>
+      <div class="ps rv"><span class="mono">02</span><i class="sq building"></i><h3 data-en="Try what's possible">نجرّب الممكن</h3><p data-en="We design, print, code, and break things more than once.">نصمم، نطبع، نبرمج، ونخرب أكثر من مرة.</p></div>
+      <div class="ps rv"><span class="mono">03</span><i class="sq built"></i><h3 data-en="Build until it works">نبنيه لين يشتغل</h3><p data-en="We don't stop at “almost”. It has to actually work.">ما نوقف عند «تقريبًا». لازم يشتغل فعلًا.</p></div>
+      <div class="ps rv"><span class="mono">04</span><i class="sq built"></i><h3 data-en="Ship it and document it">ننشره ونوثّقه</h3><p data-en="It gets a run code, and we share the whole story with you.">ياخذ رقم تشغيل، ونشارك قصته كاملة معكم.</p></div>
     </div>
   </div>
 </section>
@@ -130,21 +136,21 @@
 <!-- ================= PLAY ================= -->
 <section id="play">
   <div class="wrap">
-    <div class="lab rv">العب</div>
-    <h2 class="rv">جرّب تصنع بنفسك.</h2>
+    <div class="lab rv" data-en="Play">العب</div>
+    <h2 class="rv" data-en="Try building it yourself.">جرّب تصنع بنفسك.</h2>
     <div class="tabs" role="tablist">
-      <button class="tab on" data-g="dot" role="tab">ركّب النقطة</button>
-      <button class="tab" data-g="stack" role="tab">اطبعها</button>
+      <button class="tab on" data-g="dot" role="tab" data-en="Fit the dot">ركّب النقطة</button>
+      <button class="tab" data-g="stack" role="tab" data-en="Print it">اطبعها</button>
     </div>
     <div class="gamewrap">
       <div class="stage" id="stage">
-        <canvas id="game" width="560" height="640" aria-label="منطقة اللعب"></canvas>
-        <div class="hud"><span>النتيجة <b class="mono" id="score">0</b></span><span>الأفضل <b class="mono" id="best">0</b></span></div>
+        <canvas id="game" width="560" height="640" aria-label="منطقة اللعب" data-en-aria="Game area"></canvas>
+        <div class="hud"><span><i data-en="Score">النتيجة</i> <b class="mono" id="score">0</b></span><span><i data-en="Best">الأفضل</i> <b class="mono" id="best">0</b></span></div>
       </div>
       <div class="gside rv">
         <h3 id="gtitle">ركّب النقطة</h3>
         <p class="hint" id="hint"></p>
-        <p class="hint">اضغط على المنطقة، أو استخدم المسافة في الكيبورد.</p>
+        <p class="hint" data-en="Tap the area, or press Space on your keyboard.">اضغط على المنطقة، أو استخدم المسافة في الكيبورد.</p>
       </div>
     </div>
   </div>
@@ -153,20 +159,20 @@
 <!-- ================= CONTACT ================= -->
 <section id="contact">
   <div class="wrap">
-    <div class="lab rv">تواصل</div>
-    <h2 class="rv">عندك فكرة ناقصة؟</h2>
-    <p class="sub rv">سواء مشروع تبينا نصنعه، أو شيء تتمنى لو أحد يصنعه، نسمعك.</p>
+    <div class="lab rv" data-en="Contact">تواصل</div>
+    <h2 class="rv" data-en="Got a missing idea?">عندك فكرة ناقصة؟</h2>
+    <p class="sub rv" data-en="Whether it's a project you want us to build or something you wish someone would make, we're listening.">سواء مشروع تبينا نصنعه، أو شيء تتمنى لو أحد يصنعه، نسمعك.</p>
     <div class="contact">
       <div class="cbox rv">
-        <h3>اطلب مشروعك</h3>
-        <p>طباعة، نموذج أولي، تطبيق، أو فكرة ما لها اسم للحين.</p>
+        <h3 data-en="Request a project">اطلب مشروعك</h3>
+        <p data-en="A print, a prototype, an app, or an idea with no name yet.">طباعة، نموذج أولي، تطبيق، أو فكرة ما لها اسم للحين.</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center" id="contactBtns"></div>
       </div>
       <div class="cbox rv">
-        <h3>وش الشيء اللي ناقصك؟</h3>
-        <p>اكتب فكرة تتمنى أحد يصنعها. يمكن تصير مشروعنا الجاي.</p>
-        <textarea id="idea" placeholder="أتمنى لو فيه شيء..." maxlength="600"></textarea>
-        <button class="btn" id="sendIdea">أرسل الفكرة</button>
+        <h3 data-en="What's missing for you?">وش الشيء اللي ناقصك؟</h3>
+        <p data-en="Write down something you wish someone would build. It might become our next project.">اكتب فكرة تتمنى أحد يصنعها. يمكن تصير مشروعنا الجاي.</p>
+        <textarea id="idea" placeholder="أتمنى لو فيه شيء..." data-en-ph="I wish there was something that..." maxlength="600"></textarea>
+        <button class="btn" id="sendIdea" data-en="Send idea">أرسل الفكرة</button>
       </div>
     </div>
   </div>
@@ -175,8 +181,8 @@
 
 <footer>
   <div class="wrap">
-    <div class="big">اصنع ما ينقص<span style="display:inline-block;width:.15em;height:.15em;background:var(--ev);margin-right:.05em"></span></div>
-    <div class="row"><span><span class="mono">F.000</span> · هذا الموقع، أول شيء صنعناه.</span><span class="mono">© 2026 F.exe Labs</span></div>
+    <div class="big" data-en='Build what&#39;s missing<span class="fsq"></span>'>اصنع ما ينقص<span class="fsq"></span></div>
+    <div class="row"><span data-en='<span class="mono">F.000</span> · This website, the first thing we built.'><span class="mono">F.000</span> · هذا الموقع، أول شيء صنعناه.</span><span class="mono">© 2026 F.exe Labs</span></div>
   </div>
 </footer>
 

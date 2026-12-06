@@ -10,12 +10,12 @@ window.CONFIG = {
 
   // أي رابط فاضي "" ما يظهر في الموقع
   links: [
-    { name: "تيك توك",    handle: "@fexelabs",  icon: "tiktok",      url: "https://www.tiktok.com/@fexelabs" },
-    { name: "إنستقرام",   handle: "@fexelabs",  icon: "instagram",   url: "https://www.instagram.com/fexelabs" },
-    { name: "X",          handle: "@FexeLabs",  icon: "x",           url: "https://x.com/FexeLabs" },
-    { name: "جيت هب",     handle: "FexeLabs",   icon: "github",      url: "https://github.com/FexeLabs" },
-    { name: "لينكدإن",    handle: "F.exe Labs", icon: "linkedin",    url: "" },
-    { name: "برودكت هنت", handle: "@fexelabs",  icon: "producthunt", url: "" },
+    { name: "تيك توك",    en: "TikTok",       handle: "@fexelabs",  icon: "tiktok",      url: "https://www.tiktok.com/@fexelabs" },
+    { name: "إنستقرام",   en: "Instagram",    handle: "@fexelabs",  icon: "instagram",   url: "https://www.instagram.com/fexelabs" },
+    { name: "X",          en: "X",            handle: "@FexeLabs",  icon: "x",           url: "https://x.com/FexeLabs" },
+    { name: "جيت هب",     en: "GitHub",       handle: "FexeLabs",   icon: "github",      url: "https://github.com/FexeLabs" },
+    { name: "لينكدإن",    en: "LinkedIn",     handle: "F.exe Labs", icon: "linkedin",    url: "" },
+    { name: "برودكت هنت", en: "Product Hunt", handle: "@fexelabs",  icon: "producthunt", url: "" },
   ],
 };
 
@@ -31,6 +31,7 @@ window.CONFIG = {
    - tagline: جملة قصيرة تحت الاسم (اختياري)
    - note: ملاحظة صغيرة تحت الصور (اختياري)
    - cover: صورة تظهر في بطاقة المشروع بدل الرسمة (اختياري)
+   - en: نفس النصوص بالإنجليزي (تطلع لما الزائر يضغط EN). أي شي ناقص فيها يطلع بالعربي
    ===================================================================== */
 window.PROJECTS = [
   {
@@ -45,6 +46,7 @@ window.PROJECTS = [
       logo: "assets/partners/sanadiq-tech.webp",
       url: "https://sanadeeqteck.com",
       instagram: "https://www.instagram.com/sanadeeq.teck",
+      en: { name: "Sanadiq Tech", about: "An educational store for electronics, robotics and 3D printing, part of Eng. Turki's courses." },
     },
     details: [
       "طلبت منا «صناديق تك» نطوّره من نموذج أولي إلى منتج يُنتج بكميات، عشان يوصل للطلاب ويتعلمون منه البرمجة والإلكترونيات والميكانيكا.",
@@ -55,6 +57,19 @@ window.PROJECTS = [
     ],
     specs: [["المتحكم", "Arduino Uno"], ["المحركات", "8 × SG90"], ["الحساس", "HC-SR04"], ["التركيب", "بدون براغي"], ["الوزن", "≈ 475 غ"], ["الاستخدام", "تعليمي"]],
     links: [],
+    en: {
+      tags: ["Electronics", "3D print", "Education"],
+      tagline: "Requested by Sanadiq Tech, on its way to mass production.",
+      summary: "A four-legged educational spider robot, fully 3D printed with not a single screw. We're turning it into a product students can learn robotics from.",
+      details: [
+        "Sanadiq Tech asked us to take it from prototype to a product made at scale, so it reaches students and teaches them coding, electronics and mechanics.",
+        "Version 4, “OVERKILL 8”: eight servos instead of twelve. Lighter, cheaper, and easier on power.",
+        "Every part snaps into place: the servos, the top deck, and the Arduino. Not one screw.",
+        "It trots on diagonal legs, has a careful walking mode, and an autonomous mode that backs up and turns when it gets close to a wall.",
+        "We tested it in a physics simulation on three kinds of floor before printing it: zero falls.",
+      ],
+      specs: [["Controller", "Arduino Uno"], ["Servos", "8 × SG90"], ["Sensor", "HC-SR04"], ["Assembly", "Screwless"], ["Weight", "≈ 475 g"], ["Use", "Education"]],
+    },
   },
   {
     code: "F.001", name: "Miaad", ar: "ميعاد",
@@ -77,6 +92,21 @@ window.PROJECTS = [
     ],
     note: "الصور من النموذج الأولي، وكل الأسماء والبيانات فيها تجريبية.",
     links: [],
+    en: {
+      tags: ["Apps", "Health", "Hospitals"],
+      tagline: "Your baby's appointment... is yours too.",
+      summary: "A digital women's health pathway for hospitals. It links a mother's postpartum checkups to her baby's vaccination visits, because she always comes back for the baby.",
+      details: [
+        "After giving birth, mothers rarely return to the hospital for themselves, but they always come back for their baby's vaccines at two, four and six months.",
+        "Miaad links the mother's record to her baby's, works out which checkups she's due for, and shows them to the nurse during the same vaccination visit. No new appointment.",
+        "A mother app with a short weekly check-in from home, and a hospital portal with a nurse screen and a doctor summary.",
+        "It assigns follow-up levels (normal, needs follow-up, urgent) without diagnosing. Clinical decisions stay with the doctor.",
+        "Privacy by design: mood assessment answers only show on the vaccination screen with permission, and every access is logged.",
+      ],
+      specs: [["Platforms", "Android · iOS · Windows"], ["Built for", "Hospitals"], ["Interfaces", "Mother app · Hospital portal"], ["Launch", "To be announced"]],
+      captions: ["The idea: the baby's appointment becomes the mother's too", "Mother app: what she's due for during her baby's visit", "Hospital portal: the nurse screen at the vaccination clinic"],
+      note: "Screenshots are from the prototype. All names and data in them are fictional.",
+    },
   },
   {
     code: "F.002", name: "Mod Game", ar: "لعبة المودات",
@@ -85,6 +115,12 @@ window.PROJECTS = [
     details: ["مبنية عشان المجتمع يكبّرها: كل مود يضيف شيء جديد.", "التفاصيل والاسم قريبًا."],
     specs: [["النوع", "لعبة + مودات"], ["الحالة", "تطوير"]],
     links: [],
+    en: {
+      tags: ["Games", "Mods"],
+      summary: "A game we're building with mod support: play it, mod it, and share your mods with everyone.",
+      details: ["Built for the community to grow it: every mod adds something new.", "Name and details coming soon."],
+      specs: [["Type", "Game + mods"], ["Status", "In development"]],
+    },
   },
   {
     code: "F.004", name: "QR Cards", ar: "بطاقات QR مطبوعة",
@@ -93,6 +129,12 @@ window.PROJECTS = [
     details: ["مطبوعة على طابعتنا Bambu Lab P2S.", "لو جاتك وحدة بيدك، فأنت دخلت الموقع منها غالبًا."],
     specs: [["الطابعة", "Bambu Lab P2S"], ["الألوان", "2"]],
     links: [],
+    en: {
+      tags: ["3D print"],
+      summary: "Two-color 3D-printed business cards with our logo and a QR code that opens this site.",
+      details: ["Printed on our Bambu Lab P2S.", "If you're holding one, that's probably how you got here."],
+      specs: [["Printer", "Bambu Lab P2S"], ["Colors", "2"]],
+    },
   },
   {
     code: "F.000", name: "This Website", ar: "هذا الموقع",
@@ -101,6 +143,13 @@ window.PROJECTS = [
     details: ["مستضاف مجانًا على GitHub Pages.", "فيه سرّين على الأقل. لقيتهم؟"],
     specs: [["المنصة", "GitHub Pages"], ["التقنية", "HTML · CSS · JS"]],
     links: [{ label: "الكود على GitHub", url: "https://github.com/FexeLabs/fexelabs.github.io" }],
+    en: {
+      tags: ["Web"],
+      summary: "The site you're on right now. Built from scratch: animations, two games, and hidden secrets.",
+      details: ["Hosted for free on GitHub Pages.", "There are at least two secrets in here. Found them?"],
+      specs: [["Platform", "GitHub Pages"], ["Stack", "HTML · CSS · JS"]],
+      links: [{ label: "Code on GitHub", url: "https://github.com/FexeLabs/fexelabs.github.io" }],
+    },
   },
   {
     code: "F.0??", name: "Next", ar: "المشروع الجاي",
@@ -109,5 +158,11 @@ window.PROJECTS = [
     details: ["قولنا وش الشيء اللي ناقصك، ويمكن نصنعه."],
     specs: [],
     links: [{ label: "اقترح فكرة", url: "#contact" }],
+    en: {
+      tags: ["?"],
+      summary: "We don't know yet. It might be your idea.",
+      details: ["Tell us what's missing for you, and we might build it."],
+      links: [{ label: "Suggest an idea", url: "#contact" }],
+    },
   },
 ];
