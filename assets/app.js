@@ -121,11 +121,11 @@ const order = [...P].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) 
 const st = s => `<span class="st"><i class="sq ${s}"></i>${STATUS[s]}</span>`;
 $("#pgrid").innerHTML = order.map((p, i) => `
   <button class="pc rv ${p.featured ? "feat" : ""}" data-i="${P.indexOf(p)}" data-type="${esc(p.type)}" style="transition-delay:${(i%3)*70}ms">
-    <div class="art">${art(p.art, p.code.replace(/\W/g, ""))}</div>
+    <div class="art${p.cover ? " photo" : ""}">${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.ar)}" loading="lazy">` : art(p.art, p.code.replace(/\W/g, ""))}</div>
     <div class="body">
       <div class="top"><span class="mono">${esc(p.code)}</span>${st(p.status)}</div>
       <h3>${esc(p.ar)}<small>${esc(p.name)}</small></h3>
-      ${p.images && p.images.length ? `<span class="pics">${p.images.length} صور داخل المشروع</span>` : ""}
+      ${p.images && p.images.length ? (p.featured ? `<div class="thumbs">${p.images.map(im => `<img src="${esc(im.src)}" alt="" loading="lazy">`).join("")}</div>` : `<span class="pics">${p.images.length} صور داخل المشروع</span>`) : ""}
       <p>${esc(p.summary)}</p>
       ${p.status === "building" && p.progress ? `<div class="pbar"><i data-w="${+p.progress}"></i></div>` : ""}
       ${p.featured && p.specs.length ? `<div class="specs">${p.specs.slice(0, 6).map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>` : ""}

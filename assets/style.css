@@ -113,7 +113,7 @@ h1 .sq{display:inline-block;width:.17em;height:.17em;background:var(--ev);margin
 .chip:hover{color:var(--fg)}
 .chip.on{background:var(--fg);color:var(--bg);box-shadow:none}
 .chip .mono{opacity:.6;margin-inline-start:6px;font-size:.8rem}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;grid-auto-flow:dense}
 @media(max-width:980px){.pgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.pgrid{grid-template-columns:1fr}}
 .pc{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .35s var(--snap),background .25s,opacity .35s var(--snap);transform-style:preserve-3d;text-align:right;width:100%}
@@ -144,7 +144,7 @@ h1 .sq{display:inline-block;width:.17em;height:.17em;background:var(--ev);margin
 .pbar{height:4px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:6px}
 .pbar i{display:block;height:100%;width:0;background:var(--ev);transition:width 1.4s var(--snap)}
 .pc.feat .pbar{height:6px}
-.pc.feat .specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.pc.feat .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
 .pc.feat .specs div{background:var(--bg);border-radius:10px;padding:8px 10px}
 .pc.feat .specs small{display:block;color:var(--mut);font-size:.72rem}
 .pc.feat .specs b{font-size:.88rem;font-weight:600}
@@ -298,3 +298,7 @@ footer .row a:hover{color:var(--fg)}
 #modal .note{color:var(--mut);font-size:.8rem;margin-top:6px;opacity:.8}
 .pics{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--ev);font-weight:600}
 .pics:before{content:"";width:12px;height:9px;border:1.6px solid var(--ev);border-radius:2px}
+
+.pc .art.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:8px;margin-top:8px}
+.thumbs img{width:30%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:var(--bg)}

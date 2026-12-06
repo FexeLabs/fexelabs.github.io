@@ -30,6 +30,7 @@ window.CONFIG = {
    - images: [{ src: "assets/projects/xxx.webp", caption: "..." }]  صور تظهر داخل نافذة المشروع
    - tagline: جملة قصيرة تحت الاسم (اختياري)
    - note: ملاحظة صغيرة تحت الصور (اختياري)
+   - cover: صورة تظهر في بطاقة المشروع بدل الرسمة (اختياري)
    ===================================================================== */
 window.PROJECTS = [
   {
@@ -47,7 +48,8 @@ window.PROJECTS = [
   },
   {
     code: "F.001", name: "Miaad", ar: "ميعاد",
-    type: "app", tags: ["تطبيقات", "صحة", "مستشفيات"], status: "building", progress: 90, art: "app",
+    type: "app", tags: ["تطبيقات", "صحة", "مستشفيات"], status: "building", progress: 90, art: "app", featured: true,
+    cover: "assets/projects/miaad-2.webp",
     tagline: "موعد طفلك... موعدك.",
     summary: "مسار رقمي لصحة المرأة في المستشفيات: يربط فحوصات الأم بعد الولادة بزيارات تطعيم طفلها، لأنها ترجع دائمًا عشانه.",
     details: [
