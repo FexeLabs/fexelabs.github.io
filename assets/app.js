@@ -270,6 +270,36 @@ const hintHTML = `<span class="scrollhint"><i></i>${t("انزل", "Scroll")}</sp
   setTimeout(tick, 1000);
 })();
 
+/* =================== SECTION NUMBERS =================== */
+const secLabs = $$("main > section .wrap > .lab:first-child");
+secLabs.forEach((l, i) => { if (!l.querySelector(".mono")) l.insertAdjacentHTML("beforeend", `<span class="mono">${pad(i + 1)} / ${pad(secLabs.length)}</span>`); });
+
+/* =================== LINKS GRID: no lonely card on the last row =================== */
+{ const n = $$("#linkList .lk").length; $("#linkList").style.setProperty("--cols", n <= 4 ? n : (n % 3 === 0 ? 3 : 4)); }
+
+/* =================== MANIFESTO: words light up as you scroll =================== */
+const mf = $("#mf");
+if (mf) {
+  const ws = mf.textContent.trim().split(/\s+/); let accent = false;
+  mf.innerHTML = ws.map(w => { const c = accent ? "ev" : ""; if (/[.!]$/.test(w)) accent = true; return `<span class="${c}">${esc(w)}</span>`; }).join(" ");
+  const spans = [...mf.children];
+  const lite = () => {
+    const r = mf.getBoundingClientRect();
+    const k = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .82 - r.top) / (r.height + innerHeight * .35)));
+    const n = Math.round(k * spans.length);
+    spans.forEach((s, i) => s.classList.toggle("lit", i < n));
+  };
+  addEventListener("scroll", lite, { passive: true }); addEventListener("resize", lite); lite();
+}
+
+/* =================== CARD SPOTLIGHT (follows the cursor) =================== */
+if (fine && !reduce) document.addEventListener("pointermove", e => {
+  const el = e.target.closest && e.target.closest(".spot"); if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--mx", (e.clientX - r.left) + "px"); el.style.setProperty("--my", (e.clientY - r.top) + "px");
+}, { passive: true });
+$$(".pc,.lk,.stat,.ps,.mk,.cbox,.ptile").forEach(el => el.classList.add("spot"));
+
 /* =================== REVEAL + COUNTERS + BARS =================== */
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;

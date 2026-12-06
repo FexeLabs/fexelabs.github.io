@@ -182,7 +182,9 @@ h1 .sq{display:inline-block;width:.17em;height:.17em;background:var(--ev);margin
 #modal .x{position:absolute;top:22px;inset-inline-end:22px;z-index:2;width:40px;height:40px;border-radius:12px;background:var(--fg);color:var(--bg);font-size:1.2rem;display:flex;align-items:center;justify-content:center}
 
 /* ---------- links */
-.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:40px}
+.links{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:14px;margin-top:40px}
+@media(max-width:980px){.links{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.links{grid-template-columns:1fr}}
 .lk{display:flex;align-items:center;gap:16px;padding:16px;border-radius:16px;background:var(--card);position:relative;overflow:hidden;transition:transform .25s var(--snap),background .25s}
 .lk:after{content:"";position:absolute;top:0;left:0;width:0;height:0;background:var(--bg);transition:width .25s var(--snap),height .25s var(--snap)}
 .lk:hover{transform:translateY(-3px);background:var(--card2)}
@@ -229,11 +231,11 @@ h1 .sq{display:inline-block;width:.17em;height:.17em;background:var(--ev);margin
 /* ---------- process */
 .proc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;counter-reset:s}
 @media(max-width:860px){.proc{grid-template-columns:repeat(2,1fr)}}
-.ps{background:var(--card);border-radius:18px;padding:22px;position:relative;min-height:170px}
+.ps{background:var(--card);border-radius:18px;padding:22px 22px 36px;position:relative;min-height:170px}
 .ps .sq{width:16px;height:16px;margin-bottom:22px}
 .ps h3{font-size:1.2rem;font-weight:700}
 .ps p{color:var(--mut);font-size:.92rem;line-height:1.6;margin-top:4px}
-.ps .mono{position:absolute;top:22px;inset-inline-end:22px;color:var(--mut);font-size:.8rem}
+.ps .mono{position:absolute;top:22px;left:22px;color:var(--mut);font-size:.8rem}
 
 /* ---------- games */
 .tabs{display:flex;gap:8px;margin:34px 0 16px}
@@ -343,3 +345,48 @@ html[lang=en] h1,html[lang=en] h2,html[lang=en] .big{letter-spacing:-.02em}
 html[lang=en] .marq span{direction:ltr}
 html[lang=en] .lk:hover .go{transform:translateX(4px)}
 html[lang=en] .pc h3 small{font-family:AR;font-weight:600;font-size:.85rem}
+
+/* ================= visual upgrades ================= */
+/* film grain: gives the flat black some depth */
+body:after{content:"";position:fixed;inset:0;z-index:140;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body.release:after{opacity:.08}
+
+/* manifesto band */
+.manifest{padding:170px 0}
+.mf{font-size:clamp(2.1rem,6vw,4.8rem);font-weight:700;line-height:1.22;max-width:1000px}
+html[lang=en] .mf{letter-spacing:-.025em;line-height:1.12}
+.mf span{color:var(--line);transition:color .35s var(--snap)}
+.mf span.lit{color:var(--fg)}
+.mf span.ev.lit{color:var(--ev)}
+body.release .mf span{color:rgba(17,17,22,.22)}
+body.release .mf span.lit{color:var(--fg)}
+
+/* spotlight that follows the cursor on every card */
+.spot{position:relative;isolation:isolate}
+.spot:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s var(--snap);z-index:-1;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--ev) 18%,transparent),transparent 62%)}
+.spot:hover:before{opacity:1}
+.spot:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ev) 45%,transparent)}
+.stat,.ps,.cbox,.mk{overflow:hidden}
+
+/* the one card that matters most: request a project */
+.cbox.ask{background:var(--ev);color:#fff}
+.cbox.ask p{color:rgba(255,255,255,.82)}
+.cbox.ask .btn{background:#fff;color:#111116}
+.cbox.ask .mono{color:rgba(255,255,255,.78)!important}
+.cbox.ask.spot:before{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),transparent 62%)}
+.cbox.ask.spot:hover{box-shadow:none}
+body.release .cbox.ask{background:#111116;color:#F1F0F4}
+
+/* process: each step fills its bar in turn */
+.ps:after{content:"";position:absolute;inset-inline-start:22px;bottom:16px;height:2px;width:0;background:var(--ev);transition:width 1s var(--snap)}
+.ps.in:after{width:calc(100% - 44px)}
+.ps:nth-child(2):after{transition-delay:.25s}.ps:nth-child(3):after{transition-delay:.5s}.ps:nth-child(4):after{transition-delay:.75s}
+
+/* section numbers next to every label */
+.lab .mono{font-size:.75rem}
+/* faint F.exe mark in the corner of the request card (never mirrored) */
+.cbox.ask:after{content:"";position:absolute;inset-inline-end:26px;bottom:24px;width:66px;height:77px;opacity:.2;pointer-events:none;
+  background:linear-gradient(#fff,#fff) 0 0/33.4% 100% no-repeat,linear-gradient(#fff,#fff) 0 0/100% 28.6% no-repeat,linear-gradient(#fff,#fff) 46.7% 50%/33.4% 28.6% no-repeat}
+@media(max-width:760px){.cbox.ask{padding-bottom:110px}}
+html[dir=ltr] .ps .mono{left:auto;right:22px}
