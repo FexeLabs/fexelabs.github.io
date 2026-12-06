@@ -232,7 +232,7 @@ document.addEventListener("click", async e => {
   const p = P.find(x => x.code === s.dataset.share), url = location.origin + location.pathname + (EN ? "?lang=en" : "") + "#" + p.code;
   try {
     if (navigator.share) await navigator.share({ title: `${p.title} · F.exe Labs`, text: p.summary, url });
-    else { await navigator.clipboard.writeText(url); toast(t("انتسخ رابط المشروع", "Project link copied")); }
+    else { await navigator.clipboard.writeText(url); toast(t("انسخ رابط المشروع", "Project link copied")); }
   } catch (err) {}
 });
 document.addEventListener("click", e => {

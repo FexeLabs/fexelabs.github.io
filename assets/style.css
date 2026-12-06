@@ -390,3 +390,4 @@ body.release .cbox.ask{background:#111116;color:#F1F0F4}
   background:linear-gradient(#fff,#fff) 0 0/33.4% 100% no-repeat,linear-gradient(#fff,#fff) 0 0/100% 28.6% no-repeat,linear-gradient(#fff,#fff) 46.7% 50%/33.4% 28.6% no-repeat}
 @media(max-width:760px){.cbox.ask{padding-bottom:110px}}
 html[dir=ltr] .ps .mono{left:auto;right:22px}
+.stp{white-space:nowrap}
