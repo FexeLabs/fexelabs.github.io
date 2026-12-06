@@ -20,178 +20,50 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:AR;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:AR;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:AR;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:AR;src:url(assets/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:AR;src:url(assets/fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format('woff2');font-weight:600 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:JB;src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
-
-:root{--bg:#111116;--fg:#F1F0F4;--mut:#8F8D98;--line:#2A2930;--card:#19181F;--card2:#202027;--ev:#8B5CF6;--sv:#C4B5FD;--snap:cubic-bezier(.2,0,0,1)}
-body.release{--bg:#8B5CF6;--fg:#111116;--mut:#2E1C5E;--line:rgba(17,17,22,.18);--card:rgba(17,17,22,.08);--card2:rgba(17,17,22,.12);--ev:#111116;--sv:#111116}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:AR,system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.75;overflow-x:hidden;transition:background .5s var(--snap),color .5s var(--snap)}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.mono{font-family:JB,ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;letter-spacing:.02em}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-.lab{font-size:.82rem;font-weight:600;color:var(--ev);margin-bottom:10px;display:flex;align-items:center;gap:10px}
-.lab:before{content:"";width:8px;height:8px;background:var(--ev);display:inline-block}
-h2{font-size:clamp(1.8rem,4.6vw,2.8rem);font-weight:700;line-height:1.25;margin-bottom:14px}
-.sub{color:var(--mut);font-size:1.05rem;max-width:560px}
-section{padding:110px 0;border-top:1px solid var(--line)}
-
-/* ---------- top bar */
-.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:linear-gradient(var(--bg) 40%,transparent);transition:background .5s}
-.bar img{height:26px;display:block}
-body.release .bar img{filter:brightness(0)}
-.bar nav{display:flex;gap:20px;font-size:.92rem;color:var(--mut)}
-.bar nav a:hover{color:var(--fg)}
-@media(max-width:640px){.bar nav{display:none}}
-
-/* ---------- hero */
-.hero{min-height:100svh;display:flex;align-items:center;position:relative;border-top:0;padding:120px 0 80px}
-#grid{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.hero .wrap{position:relative;z-index:1;width:100%}
-.mark{width:clamp(110px,18vw,170px);height:auto;display:block;margin-bottom:38px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.mark .stem{transform-origin:50% 100%;transform-box:fill-box;transform:scaleY(0);animation:grow .32s var(--snap) .25s forwards}
-.mark .arm{transform-origin:0 50%;transform-box:fill-box;transform:scaleX(0);animation:growx .32s var(--snap) .5s forwards}
-.mark .dot{transform-origin:center;transform-box:fill-box;opacity:0;transform:translateY(-70px) rotate(45deg) scale(.4);animation:land .62s var(--snap) .85s forwards}
-@keyframes grow{to{transform:scaleY(1)}}
-@keyframes growx{to{transform:scaleX(1)}}
-@keyframes land{0%{opacity:1;transform:translateY(-70px) rotate(45deg) scale(.4)}20%{transform:translateY(-60px) rotate(45deg) scale(1)}88%{transform:translateY(2px) rotate(0)}100%{opacity:1;transform:none}}
-.mark .stem,.mark .arm{fill:var(--fg)}.mark .dot{fill:var(--ev)}
-h1{font-size:clamp(2.7rem,9vw,6.2rem);font-weight:700;line-height:1.12;letter-spacing:-.01em}
-h1 .w{display:inline-block;opacity:0;transform:translateY(.35em);animation:up .6s var(--snap) forwards}
-@keyframes up{to{opacity:1;transform:none}}
-h1 .sq{display:inline-block;width:.17em;height:.17em;background:var(--ev);margin-right:.06em;opacity:0;animation:pop .4s var(--snap) 2.1s forwards}
-@keyframes pop{0%{opacity:1;transform:scale(0) rotate(45deg)}100%{opacity:1;transform:none}}
-.hero p.sub{margin-top:22px;font-size:clamp(1.05rem,2.2vw,1.3rem);opacity:0;animation:up .6s var(--snap) 2.2s forwards}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;opacity:0;animation:up .6s var(--snap) 2.35s forwards}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:600;background:var(--fg);color:var(--bg);transition:transform .2s var(--snap)}
-.btn:hover{transform:translateY(-2px)}
-.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line)}
-.count{position:absolute;bottom:30px;inset-inline:22px;display:flex;justify-content:space-between;align-items:flex-end;color:var(--mut);font-size:.9rem;z-index:1;opacity:0;animation:up .6s var(--snap) 2.5s forwards}
-.count b{color:var(--fg);font-weight:500;font-size:1.5rem}
-.count .tick{display:flex;gap:18px}
-.count .tick div{text-align:center}
-.count .tick small{display:block;font-size:.72rem}
-
-/* ---------- links */
-.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:40px}
-.lk{display:flex;align-items:center;gap:16px;padding:16px;border-radius:16px;background:var(--card);position:relative;overflow:hidden;transition:transform .25s var(--snap),background .25s}
-.lk:after{content:"";position:absolute;top:0;left:0;width:0;height:0;background:var(--bg);transition:width .25s var(--snap),height .25s var(--snap)}
-.lk:hover{transform:translateY(-3px);background:var(--card2)}
-.lk:hover:after{width:18px;height:18px}
-.lk img{width:52px;height:52px;border-radius:50%;flex:none}
-.lk .t{font-weight:600;font-size:1.08rem;line-height:1.3}
-.lk .h{color:var(--mut);font-size:.86rem}
-.lk .go{margin-inline-start:auto;color:var(--mut);transition:transform .25s var(--snap)}
-.lk:hover .go{transform:translateX(-4px);color:var(--fg)}
-
-/* ---------- make */
-.make{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:40px}
-.mk{background:var(--card);border-radius:18px;padding:22px;display:grid;grid-template-columns:86px 1fr;gap:18px;align-items:center;min-height:132px}
-.mk h3{font-size:1.18rem;font-weight:700;line-height:1.4}
-.mk p{color:var(--mut);font-size:.92rem;line-height:1.6}
-.ic{width:86px;height:86px;border-radius:14px;background:var(--bg);position:relative;overflow:hidden}
-/* app */
-.ic.app .ph{position:absolute;left:28px;top:12px;width:30px;height:62px;border:2px solid var(--fg);border-radius:6px;overflow:hidden}
-.ic.app .ph i{display:block;height:5px;margin:5px 4px 0;background:var(--mut);border-radius:2px;animation:scroll 2.4s linear infinite}
-@keyframes scroll{to{transform:translateY(-30px)}}
-/* game */
-.ic.game i{position:absolute;width:14px;height:14px;background:var(--ev);left:22px;bottom:22px;animation:jump 1s var(--snap) infinite}
-.ic.game b{position:absolute;left:12px;right:12px;bottom:18px;height:3px;background:var(--fg)}
-.ic.game u{position:absolute;width:8px;height:12px;background:var(--fg);right:14px;bottom:21px;animation:runl 1s linear infinite}
-@keyframes jump{0%,100%{transform:none}40%{transform:translateY(-26px)}}
-@keyframes runl{from{transform:translateX(0)}to{transform:translateX(-48px)}}
-/* electronics */
-.ic.ele b{position:absolute;left:14px;right:30px;top:42px;height:2px;background:var(--mut)}
-.ic.ele b:after{content:"";position:absolute;left:0;top:-14px;width:2px;height:16px;background:var(--mut)}
-.ic.ele i{position:absolute;right:16px;top:34px;width:16px;height:16px;border-radius:50%;background:var(--ev);animation:blink 1.2s steps(1) infinite}
-.ic.ele s{position:absolute;left:8px;top:22px;width:12px;height:12px;border:2px solid var(--fg)}
-@keyframes blink{50%{background:var(--card2)}}
-/* print */
-.ic.prt i{position:absolute;left:22px;width:42px;height:6px;background:var(--fg);transform-origin:right;animation:layer 3s var(--snap) infinite}
-.ic.prt i:nth-child(1){bottom:14px;animation-delay:0s}.ic.prt i:nth-child(2){bottom:22px;animation-delay:.4s}.ic.prt i:nth-child(3){bottom:30px;animation-delay:.8s}.ic.prt i:nth-child(4){bottom:38px;animation-delay:1.2s;background:var(--ev)}
-.ic.prt b{position:absolute;left:18px;top:14px;width:50px;height:4px;background:var(--mut)}
-@keyframes layer{0%{transform:scaleX(0)}15%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-/* proto */
-.ic.pro i{position:absolute;top:28px;width:26px;height:30px;background:var(--fg)}
-.ic.pro i:first-child{left:16px;animation:joinL 2s var(--snap) infinite alternate}
-.ic.pro i:last-child{right:16px;background:var(--ev);animation:joinR 2s var(--snap) infinite alternate}
-@keyframes joinL{from{transform:translateX(-6px)}to{transform:translateX(3px)}}
-@keyframes joinR{from{transform:translateX(6px)}to{transform:translateX(-3px)}}
-/* content */
-.ic.rec i{position:absolute;left:20px;top:35px;width:16px;height:16px;border-radius:50%;background:#FE2C55;animation:blink2 1.4s infinite}
-.ic.rec span{position:absolute;left:42px;top:31px;font-family:JB;font-size:.78rem;color:var(--fg)}
-@keyframes blink2{50%{opacity:.2}}
-
-/* ---------- games */
-.tabs{display:flex;gap:8px;margin:34px 0 16px}
-.tab{padding:10px 18px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--mut);font-weight:600}
-.tab.on{background:var(--fg);color:var(--bg);box-shadow:none}
-.stage{position:relative;max-width:560px;border-radius:20px;overflow:hidden;background:var(--card);touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.stage canvas{display:block;width:100%;height:auto;aspect-ratio:7/8}
-.hud{position:absolute;top:14px;inset-inline:16px;display:flex;justify-content:space-between;font-size:.9rem;color:var(--mut);pointer-events:none}
-.hud b{color:var(--fg);font-weight:500}
-.hint{color:var(--mut);font-size:.9rem;margin-top:12px}
-
-/* ---------- contact */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
-@media(max-width:760px){.contact{grid-template-columns:1fr}}
-.cbox{background:var(--card);border-radius:20px;padding:26px}
-.cbox h3{font-size:1.3rem;font-weight:700;margin-bottom:6px}
-.cbox p{color:var(--mut);margin-bottom:18px}
-textarea{width:100%;min-height:110px;resize:vertical;border:0;border-radius:12px;padding:14px;background:var(--bg);color:var(--fg);font:inherit;box-shadow:inset 0 0 0 1.5px var(--line);margin-bottom:12px}
-textarea:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ev)}
-
-/* ---------- footer */
-footer{padding:70px 0 60px;border-top:1px solid var(--line)}
-footer .big{font-size:clamp(2.4rem,8vw,5rem);font-weight:700;line-height:1.1}
-footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:30px;color:var(--mut);font-size:.88rem}
-
-/* ---------- reveal + confetti */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--snap),transform .7s var(--snap)}
-.rv.in{opacity:1;transform:none}
-.cf{position:fixed;width:10px;height:10px;background:var(--ev);z-index:99;pointer-events:none;animation:fall 1.6s cubic-bezier(.3,.6,.4,1) forwards}
-@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;z-index:100;transition:.4s var(--snap)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="booting">
 
-<header class="bar">
+<div id="boot" aria-hidden="true">
+  <div><pre id="bootText"></pre><div class="bar2"><i id="bootBar"></i></div></div>
+  <div class="skip">اضغط للتخطي</div>
+</div>
+<div id="cur"></div>
+<div id="prog"></div>
+
+<header class="bar" id="bar">
   <a href="#top" aria-label="F.exe Labs"><img src="assets/logo.svg" alt="F.exe Labs"></a>
-  <nav><a href="#links">حساباتنا</a><a href="#make">وش نصنع</a><a href="#play">العب</a><a href="#contact">تواصل</a></nav>
+  <nav><a href="#links">حساباتنا</a><a href="#projects">مشاريعنا</a><a href="#make">وش نصنع</a><a href="#play">العب</a><a href="#contact">تواصل</a></nav>
 </header>
 
 <main id="top">
-<!-- ============ HERO ============ -->
+
+<!-- ================= HERO ================= -->
 <section class="hero">
   <canvas id="grid" aria-hidden="true"></canvas>
   <div class="wrap">
-    <svg class="mark" id="mark" viewBox="18 13 64 74" role="img" aria-label="شعار F.exe Labs">
-      <rect class="stem" x="20" y="15" width="20" height="70"/>
-      <rect class="arm" x="20" y="15" width="60" height="20"/>
-      <rect class="dot" x="48" y="45" width="20" height="20"/>
-    </svg>
-    <h1 id="h1">نصنع أي شيء ناقص<span class="sq"></span></h1>
-    <p class="sub">فريق سعودي يحوّل الأفكار لأشياء تشتغل: تطبيقات، ألعاب، إلكترونيات، طباعة ثلاثية الأبعاد، ونماذج أولية.</p>
-    <div class="cta">
-      <a class="btn" href="#links">تابعنا</a>
-      <a class="btn ghost" href="#play">جرّب لعبتنا</a>
+    <div>
+      <h1 id="h1">نصنع أي شيء ناقص<span class="sq"></span></h1>
+      <p class="sub">فريق سعودي يحوّل الأفكار لأشياء تشتغل: تطبيقات، ألعاب، إلكترونيات، طباعة ثلاثية الأبعاد، ونماذج أولية.</p>
+      <div class="cta">
+        <a class="btn mag" href="#projects">شوف مشاريعنا</a>
+        <a class="btn ghost mag" href="#links">تابعنا</a>
+      </div>
+    </div>
+    <div class="tilt">
+      <div class="mark3d" id="mark" role="img" aria-label="شعار F.exe Labs">
+        <svg class="shadow" viewBox="18 13 64 74"><rect x="20" y="15" width="20" height="70"/><rect x="20" y="15" width="60" height="20"/></svg>
+        <svg class="front" viewBox="18 13 64 74"><rect class="stem" x="20" y="15" width="20" height="70"/><rect class="arm" x="20" y="15" width="60" height="20"/></svg>
+        <svg class="dotz" viewBox="18 13 64 74"><rect class="dot" x="48" y="45" width="20" height="20"/></svg>
+      </div>
     </div>
   </div>
   <div class="count" id="count" aria-live="polite"></div>
 </section>
 
-<!-- ============ LINKS ============ -->
+<div class="marq" aria-hidden="true"><div class="tr" id="marq"></div></div>
+
+<!-- ================= LINKS ================= -->
 <section id="links">
   <div class="wrap">
     <div class="lab rv">حساباتنا</div>
@@ -201,16 +73,38 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
   </div>
 </section>
 
-<!-- ============ MAKE ============ -->
+<!-- ================= ABOUT + STATS ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="lab rv">من نحن</div>
+    <h2 class="rv">مو شركة تقنية.<br>ورشة تصنع أي شيء.</h2>
+    <p class="sub rv">ما نحصر نفسنا في مجال واحد. اللي يجمع شغلنا طريقة تفكير: نلقى الشيء الناقص، نجرّب الممكن، ونبنيه لين يشتغل. وكل مشروع ياخذ رقم تشغيل خاص فيه.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="lab rv">مشاريعنا</div>
+    <h2 class="rv">وش ننبني الحين.</h2>
+    <p class="sub rv">كل مشروع له رقم وحالة: <span class="st"><i class="sq missing"></i>ناقص</span> فكرة، <span class="st"><i class="sq building"></i>نبني</span> شغّالين عليه، <span class="st"><i class="sq built"></i>انبنى</span> جاهز.</p>
+    <div class="filters" id="filters"></div>
+    <div class="pgrid" id="pgrid"></div>
+    <div class="lab rv" style="margin-top:80px">سجل التشغيل <span class="mono">RUN LOG</span></div>
+    <div class="log rv" id="log"></div>
+  </div>
+</section>
+
+<!-- ================= MAKE ================= -->
 <section id="make">
   <div class="wrap">
     <div class="lab rv">وش نصنع</div>
-    <h2 class="rv">مو مجال واحد. طريقة تفكير وحدة.</h2>
-    <p class="sub rv">نلقى الشيء الناقص، نجرّب الممكن، ونبنيه لين يشتغل.</p>
+    <h2 class="rv">مو مجال واحد.<br>طريقة تفكير وحدة.</h2>
     <div class="make">
       <div class="mk rv"><div class="ic app"><div class="ph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><h3>تطبيقات</h3><p>لأندرويد وويندوز، تحل مشاكل يومية ببساطة.</p></div></div>
       <div class="mk rv"><div class="ic game"><b></b><i></i><u></u></div><div><h3>ألعاب</h3><p>من تطويرنا، تنلعب وتنعدّل وتكبر مع مجتمعها.</p></div></div>
-      <div class="mk rv"><div class="ic ele"><s></s><b></b><i></i></div><div><h3>إلكترونيات</h3><p>أجهزة صغيرة تجمع العتاد والبرمجة.</p></div></div>
+      <div class="mk rv"><div class="ic ele"><s></s><b></b><i></i></div><div><h3>إلكترونيات</h3><p>أجهزة وروبوتات تجمع العتاد والبرمجة.</p></div></div>
       <div class="mk rv"><div class="ic prt"><i></i><i></i><i></i><i></i><b></b></div><div><h3>طباعة ثلاثية الأبعاد</h3><p>قطع ومجسّمات وأدوات، نصممها ونطبعها.</p></div></div>
       <div class="mk rv"><div class="ic pro"><i></i><i></i></div><div><h3>نماذج أولية</h3><p>نحوّل فكرة مشروعك لنموذج حقيقي يشتغل.</p></div></div>
       <div class="mk rv"><div class="ic rec"><i></i><span>REC</span></div><div><h3>محتوى صناعة</h3><p>نصوّر كل شيء، حتى اللي يخرب.</p></div></div>
@@ -218,25 +112,44 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
   </div>
 </section>
 
-<!-- ============ PLAY ============ -->
+<!-- ================= PROCESS ================= -->
+<section id="process">
+  <div class="wrap">
+    <div class="lab rv">كيف نشتغل</div>
+    <h2 class="rv">كل مشروع يمر بنفس الطريق.</h2>
+    <div class="proc">
+      <div class="ps rv"><span class="mono">01</span><i class="sq missing"></i><h3>نلقى الناقص</h3><p>مشكلة يومية، فكرة مجنونة، أو شيء تمنينا لو موجود.</p></div>
+      <div class="ps rv"><span class="mono">02</span><i class="sq building"></i><h3>نجرّب الممكن</h3><p>نصمم، نطبع، نبرمج، ونخرب أكثر من مرة.</p></div>
+      <div class="ps rv"><span class="mono">03</span><i class="sq built"></i><h3>نبنيه لين يشتغل</h3><p>ما نوقف عند "تقريبًا". لازم يشتغل فعلًا.</p></div>
+      <div class="ps rv"><span class="mono">04</span><i class="sq built"></i><h3>ننشره ونوثّقه</h3><p>ياخذ رقم تشغيل، ونشارك قصته كاملة معكم.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLAY ================= -->
 <section id="play">
   <div class="wrap">
     <div class="lab rv">العب</div>
     <h2 class="rv">جرّب تصنع بنفسك.</h2>
-    <p class="sub rv">لعبتين صغيرتين من صنعنا. اضغط أو المس الشاشة للعب.</p>
     <div class="tabs" role="tablist">
       <button class="tab on" data-g="dot" role="tab">ركّب النقطة</button>
       <button class="tab" data-g="stack" role="tab">اطبعها</button>
     </div>
-    <div class="stage" id="stage">
-      <canvas id="game" width="560" height="640" aria-label="منطقة اللعب"></canvas>
-      <div class="hud"><span>النتيجة <b class="mono" id="score">0</b></span><span>الأفضل <b class="mono" id="best">0</b></span></div>
+    <div class="gamewrap">
+      <div class="stage" id="stage">
+        <canvas id="game" width="560" height="640" aria-label="منطقة اللعب"></canvas>
+        <div class="hud"><span>النتيجة <b class="mono" id="score">0</b></span><span>الأفضل <b class="mono" id="best">0</b></span></div>
+      </div>
+      <div class="gside rv">
+        <h3 id="gtitle">ركّب النقطة</h3>
+        <p class="hint" id="hint"></p>
+        <p class="hint">اضغط على المنطقة، أو استخدم المسافة في الكيبورد.</p>
+      </div>
     </div>
-    <p class="hint" id="hint">ركّب النقطة في مكانها الناقص. اضغط لما يصير الفراغ قدامها.</p>
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
+<!-- ================= CONTACT ================= -->
 <section id="contact">
   <div class="wrap">
     <div class="lab rv">تواصل</div>
@@ -246,11 +159,11 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
       <div class="cbox rv">
         <h3>اطلب مشروعك</h3>
         <p>طباعة، نموذج أولي، تطبيق، أو فكرة ما لها اسم للحين.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px" id="contactBtns"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center" id="contactBtns"></div>
       </div>
       <div class="cbox rv">
         <h3>وش الشيء اللي ناقصك؟</h3>
-        <p>اكتب فكرة تتمنى أحد يصنعها. يمكن تكون مشروعنا الجاي.</p>
+        <p>اكتب فكرة تتمنى أحد يصنعها. يمكن تصير مشروعنا الجاي.</p>
         <textarea id="idea" placeholder="أتمنى لو فيه شيء..." maxlength="600"></textarea>
         <button class="btn" id="sendIdea">أرسل الفكرة</button>
       </div>
@@ -261,301 +174,15 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
 
 <footer>
   <div class="wrap">
-    <div class="big">اصنع ما ينقص<span style="display:inline-block;width:.16em;height:.16em;background:var(--ev);margin-right:.05em"></span></div>
+    <div class="big">اصنع ما ينقص<span style="display:inline-block;width:.15em;height:.15em;background:var(--ev);margin-right:.05em"></span></div>
     <div class="row"><span><span class="mono">F.000</span> · هذا الموقع، أول شيء صنعناه.</span><span class="mono">© 2026 F.exe Labs</span></div>
   </div>
 </footer>
 
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="bg" data-close></div><div class="sheet" id="mSheet"></div></div>
 <div class="toast" id="toast"></div>
 
-<script>
-/* =====================================================================
-   CONFIG: عدّلي هنا فقط. أي رابط فاضي "" ما يظهر في الموقع.
-   ===================================================================== */
-const CONFIG = {
-  email: "fexelabs.team@gmail.com",
-  whatsapp: "",                       // مثال: "9665XXXXXXXX" (بدون + أو أصفار في البداية)
-  launch: "2027-01-01T00:00:00+03:00",
-  links: [
-    { name: "تيك توك",     handle: "@fexelabs", icon: "tiktok",      url: "https://www.tiktok.com/@fexelabs" },
-    { name: "إنستقرام",    handle: "@fexelabs", icon: "instagram",   url: "https://www.instagram.com/fexelabs" },
-    { name: "X",           handle: "@FexeLabs", icon: "x",           url: "https://x.com/FexeLabs" },
-    { name: "جيت هب",      handle: "FexeLabs",  icon: "github",      url: "https://github.com/FexeLabs" },
-    { name: "لينكدإن",     handle: "F.exe Labs", icon: "linkedin",   url: "" },
-    { name: "برودكت هنت",  handle: "@fexelabs", icon: "producthunt", url: "" },
-  ],
-};
-</script>
-<script>
-(() => {
-"use strict";
-const $ = s => document.querySelector(s);
-const store = {
-  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
-  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
-};
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const toast = (t) => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 1800); };
-
-/* ---------- headline word-by-word */
-const h1 = $("#h1"), sq = h1.querySelector(".sq");
-const words = h1.firstChild.textContent.trim().split(" ");
-h1.firstChild.remove();
-words.forEach((w, i) => {
-  const s = document.createElement("span"); s.className = "w"; s.textContent = w;
-  s.style.animationDelay = (1.45 + i * 0.12) + "s";
-  h1.insertBefore(s, sq); if (i < words.length - 1) h1.insertBefore(document.createTextNode(" "), sq);
-});
-
-/* ---------- links */
-const list = $("#linkList");
-CONFIG.links.filter(l => l.url).forEach((l, i) => {
-  const a = document.createElement("a");
-  a.className = "lk rv"; a.href = l.url; a.target = "_blank"; a.rel = "noopener";
-  a.style.transitionDelay = (i * 60) + "ms";
-  a.innerHTML = `<img src="assets/icons/${l.icon}.svg" alt="" loading="lazy"><div><div class="t">${l.name}</div><div class="h mono">${l.handle}</div></div><span class="go" aria-hidden="true">←</span>`;
-  list.appendChild(a);
-});
-
-/* ---------- contact */
-const cb = $("#contactBtns");
-const mail = (subj, body) => `mailto:${CONFIG.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body || "")}`;
-if (CONFIG.whatsapp) {
-  const w = document.createElement("a"); w.className = "btn"; w.target = "_blank"; w.rel = "noopener";
-  w.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("السلام عليكم، عندي فكرة مشروع: ")}`;
-  w.textContent = "واتساب"; cb.appendChild(w);
-}
-const m = document.createElement("a"); m.className = CONFIG.whatsapp ? "btn ghost" : "btn";
-m.href = mail("طلب مشروع", "السلام عليكم،\nعندي فكرة مشروع:\n\n"); m.textContent = "راسلنا بالإيميل"; cb.appendChild(m);
-const em = document.createElement("span"); em.className = "mono"; em.style.cssText = "align-self:center;color:var(--mut);font-size:.85rem"; em.textContent = CONFIG.email; cb.appendChild(em);
-$("#sendIdea").addEventListener("click", () => {
-  const t = $("#idea").value.trim();
-  if (!t) { toast("اكتب فكرتك أول"); $("#idea").focus(); return; }
-  location.href = mail("فكرة ناقصة", t);
-});
-
-/* ---------- countdown */
-const cEl = $("#count"), launch = new Date(CONFIG.launch).getTime();
-const pad = n => String(n).padStart(2, "0");
-function tick(){
-  const d = launch - Date.now();
-  if (d <= 0) { cEl.innerHTML = `<span>انطلقنا<span style="color:var(--ev)">.</span></span><span class="mono">01.01.2027</span>`; return; }
-  const D = Math.floor(d/864e5), H = Math.floor(d/36e5)%24, M = Math.floor(d/6e4)%60, S = Math.floor(d/1e3)%60;
-  cEl.innerHTML = `<span>الإطلاق</span><div class="tick">${[[D,"يوم"],[H,"ساعة"],[M,"دقيقة"],[S,"ثانية"]].map(([v,l]) => `<div><b class="mono">${pad(v)}</b><small>${l}</small></div>`).join("")}</div>`;
-  setTimeout(tick, 1000);
-}
-tick();
-
-/* ---------- scroll reveal */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll(".rv").forEach(el => io.observe(el));
-
-/* ---------- interactive dot grid */
-const gc = $("#grid"), gx = gc.getContext("2d");
-let gw, gh, dpr, px = -999, py = -999, needs = true;
-function gsize(){ dpr = Math.min(devicePixelRatio || 1, 2); gw = gc.clientWidth; gh = gc.clientHeight; gc.width = gw*dpr; gc.height = gh*dpr; gx.setTransform(dpr,0,0,dpr,0,0); needs = true; }
-function gdraw(){
-  if (needs) {
-    needs = false;
-    const cs = getComputedStyle(document.body), base = cs.getPropertyValue("--line").trim(), ev = cs.getPropertyValue("--ev").trim();
-    gx.clearRect(0,0,gw,gh);
-    const sp = gw < 640 ? 22 : 28;
-    for (let y = sp/2; y < gh; y += sp) for (let x = sp/2; x < gw; x += sp) {
-      const d = Math.hypot(x-px, y-py), k = Math.max(0, 1 - d/120);
-      if (k > 0) { const s = 2 + k*6; gx.fillStyle = ev; gx.globalAlpha = .25 + k*.75; gx.fillRect(x - s/2, y - s/2, s, s); }
-      else { gx.fillStyle = base; gx.globalAlpha = 1; gx.fillRect(x-1, y-1, 2, 2); }
-    }
-    gx.globalAlpha = 1;
-  }
-  requestAnimationFrame(gdraw);
-}
-const hero = $(".hero");
-const mv = e => { const r = gc.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; px = p.clientX - r.left; py = p.clientY - r.top; needs = true; };
-hero.addEventListener("pointermove", mv); hero.addEventListener("touchmove", mv, { passive: true });
-hero.addEventListener("pointerleave", () => { px = py = -999; needs = true; });
-addEventListener("resize", gsize); gsize(); gdraw();
-
-/* ---------- easter eggs */
-let clicks = 0, ct;
-$("#mark").addEventListener("click", e => {
-  clicks++; clearTimeout(ct); ct = setTimeout(() => clicks = 0, 900);
-  if (clicks >= 5) { clicks = 0; burst(e.clientX, e.clientY); toast("لقيت السر الأول"); }
-});
-function burst(x, y){
-  if (reduce) return;
-  for (let i = 0; i < 44; i++) {
-    const c = document.createElement("i"); c.className = "cf";
-    const a = Math.random()*Math.PI*2, v = 80 + Math.random()*240;
-    c.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.cos(a)*v}px;--dy:${Math.sin(a)*v + 160}px;--r:${(Math.random()*720-360)|0}deg;${i%3?"":"background:var(--fg)"}`;
-    document.body.appendChild(c); setTimeout(() => c.remove(), 1700);
-  }
-}
-let typed = "";
-addEventListener("keydown", e => {
-  if (e.target.tagName === "TEXTAREA") return;
-  typed = (typed + e.key.toLowerCase()).slice(-4);
-  if (typed === "fexe") { document.body.classList.toggle("release"); needs = true; toast(document.body.classList.contains("release") ? "وضع الإطلاق" : "رجعنا للوضع العادي"); }
-});
-
-/* =====================================================================
-   GAMES
-   ===================================================================== */
-const cv = $("#game"), cx = cv.getContext("2d");
-const W = 560, H = 640;
-cv.width = W*2; cv.height = H*2; cx.setTransform(2,0,0,2,0,0);
-const scoreEl = $("#score"), bestEl = $("#best"), hint = $("#hint");
-let game = null, raf = 0, last = 0;
-const col = n => getComputedStyle(document.body).getPropertyValue(n).trim();
-const ease = t => 1 - Math.pow(1 - t, 3);
-
-function text(t, y, size, c, w){ cx.fillStyle = c; cx.font = `${w||700} ${size}px AR, system-ui`; cx.textAlign = "center"; cx.fillText(t, W/2, y); }
-function setScore(s, key){ scoreEl.textContent = s; const b = Math.max(s, +(store.get(key) || 0)); store.set(key, b); bestEl.textContent = b; }
-
-/* ---------- Game A: ركّب النقطة
-   The corner moves up and down; the dot sits on the right. Tap to shoot it left into the slot. */
-function dotGame(){
-  const K = 2.2, U = 20*K;                // symbol scale; U = one module in px
-  const st = { s:0, mode:"ready", t:0, speed:1.1, tol:20, ax: 150, ay: H/2, dot:{x:W-70,y:H/2,r:45,vx:0}, msg:"", msgT:0, flash:0 };
-  const key = "fexe-best-dot"; bestEl.textContent = store.get(key) || 0; scoreEl.textContent = 0;
-  const slot = () => ({ x: st.ax + (48-20)*K, y: st.ay + (45-50)*K });     // slot top-left (arm origin = stem left, symbol centre)
-  function arm(c){
-    const x = st.ax, y = st.ay - 35*K;      // symbol box top (y=15) relative to centre (50)
-    cx.fillStyle = c;
-    cx.fillRect(x, y, 20*K, 70*K);           // stem
-    cx.fillRect(x, y, 60*K, 20*K);           // top arm
-  }
-  function reset(full){
-    st.dot = { x: W-70, y: H/2, r:45, vx:0 }; st.mode = "ready";
-    if (full) { st.s = 0; st.speed = 1.1; st.tol = 20; setScore(0, key); }
-  }
-  function step(dt){
-    st.t += dt * st.speed;
-    st.ay = H/2 + Math.sin(st.t * 1.6) * (H/2 - 150);
-    const sl = slot();
-    if (st.mode === "fly") {
-      st.dot.vx += 2600*dt; st.dot.x -= st.dot.vx*dt; st.dot.r = Math.max(0, st.dot.r - 260*dt);
-      const dotTop = st.dot.y - U/2;
-      if (st.dot.x - U/2 <= sl.x + 2) {
-        if (Math.abs(dotTop - sl.y) <= st.tol) {
-          st.mode = "won"; st.s++; setScore(st.s, key); st.speed = Math.min(3.2, st.speed + .14); st.tol = Math.max(6, st.tol - 1.4);
-          st.msg = st.s % 5 === 0 ? "مثالي!" : "انبنى!"; st.msgT = .9; st.flash = 1; st.lock = dotTop - sl.y;
-          setTimeout(() => reset(false), 650);
-        } else { st.mode = "lost"; st.msg = "خرب!"; st.msgT = 99; st.fy = st.dot.y; st.vy = -200; }
-      }
-    }
-    if (st.mode === "lost") { st.vy += 1600*dt; st.dot.y += st.vy*dt; st.dot.x -= 120*dt; st.dot.r += 400*dt; }
-    if (st.msgT > 0) st.msgT -= dt;
-    if (st.flash > 0) st.flash -= dt*2;
-  }
-  function draw(){
-    const fg = col("--fg"), ev = col("--ev"), mut = col("--mut"), line = col("--line");
-    cx.clearRect(0,0,W,H);
-    cx.strokeStyle = line; cx.setLineDash([4,6]); cx.beginPath(); cx.moveTo(0, st.dot.y); cx.lineTo(W, st.dot.y); cx.stroke(); cx.setLineDash([]);
-    arm(fg);
-    const sl = slot();
-    if (st.mode === "won") {
-      cx.fillStyle = ev; cx.fillRect(sl.x, sl.y, U, U);
-    } else {
-      cx.strokeStyle = mut; cx.lineWidth = 1.5; cx.setLineDash([3,4]); cx.strokeRect(sl.x+.75, sl.y+.75, U-1.5, U-1.5); cx.setLineDash([]);
-      cx.save(); cx.translate(st.dot.x, st.dot.y); cx.rotate(st.dot.r*Math.PI/180); cx.fillStyle = ev; cx.fillRect(-U/2, -U/2, U, U); cx.restore();
-    }
-    if (st.flash > 0) { cx.globalAlpha = st.flash*.25; cx.fillStyle = ev; cx.fillRect(0,0,W,H); cx.globalAlpha = 1; }
-    if (st.mode === "ready" && st.s === 0) text("اضغط عشان تطلق النقطة", H - 40, 18, mut, 600);
-    if (st.msgT > 0) text(st.msg, 110, st.mode === "lost" ? 52 : 40, st.mode === "lost" ? fg : ev);
-    if (st.mode === "lost") text(`نتيجتك ${st.s}. اضغط وجرّب مرة ثانية`, 150, 18, mut, 600);
-  }
-  return {
-    step, draw, hint: "ركّب النقطة في مكانها الناقص. اضغط لما يصير الفراغ قدامها.",
-    tap(){ if (st.mode === "ready") { st.mode = "fly"; st.dot.vx = 300; } else if (st.mode === "lost") reset(true); }
-  };
-}
-
-/* ---------- Game B: اطبعها (stack the print layers) */
-function stackGame(){
-  const key = "fexe-best-stack"; bestEl.textContent = store.get(key) || 0; scoreEl.textContent = 0;
-  const LH = 22, BASEW = 260;
-  let st;
-  function reset(){
-    st = { layers:[{ x:(W-BASEW)/2, w:BASEW }], cur:null, dir:1, speed:220, cam:0, camT:0, falls:[], mode:"play", s:0, msg:"", msgT:0 };
-    next(); setScore(0, key);
-  }
-  function next(){
-    const top = st.layers[st.layers.length-1];
-    st.dir = st.layers.length % 2 ? 1 : -1;
-    st.cur = { x: st.dir > 0 ? 0 : W - top.w, w: top.w };
-    st.speed = Math.min(560, 220 + st.layers.length*14);
-  }
-  function drop(){
-    if (st.mode === "over") { reset(); return; }
-    const top = st.layers[st.layers.length-1], c = st.cur;
-    let l = Math.max(c.x, top.x), r = Math.min(c.x + c.w, top.x + top.w);
-    if (r - l <= 0) { st.mode = "over"; st.falls.push({ x:c.x, w:c.w, y:st.layers.length, vy:0 }); st.msg = "خرب!"; st.msgT = 99; return; }
-    if (Math.abs(c.x - top.x) < 5) { l = top.x; r = top.x + top.w; st.msg = "مثالي!"; st.msgT = .8; }
-    else {
-      if (c.x < l) st.falls.push({ x:c.x, w:l - c.x, y:st.layers.length, vy:0 });
-      if (c.x + c.w > r) st.falls.push({ x:r, w:c.x + c.w - r, y:st.layers.length, vy:0 });
-    }
-    st.layers.push({ x:l, w:r - l }); st.s++; setScore(st.s, key);
-    st.camT = Math.max(0, (st.layers.length - 12) * LH);
-    next();
-  }
-  function step(dt){
-    if (st.mode === "play") {
-      st.cur.x += st.dir * st.speed * dt;
-      if (st.cur.x > W - st.cur.w) { st.cur.x = W - st.cur.w; st.dir = -1; }
-      if (st.cur.x < 0) { st.cur.x = 0; st.dir = 1; }
-    }
-    st.cam += (st.camT - st.cam) * Math.min(1, dt*6);
-    st.falls.forEach(f => { f.vy += 1400*dt; f.dy = (f.dy || 0) + f.vy*dt; });
-    st.falls = st.falls.filter(f => f.dy < H);
-    if (st.msgT > 0) st.msgT -= dt;
-  }
-  const yOf = i => H - 40 - (i+1)*LH + st.cam;
-  function layer(x, y, w, c, top){
-    cx.fillStyle = c; cx.fillRect(x, y, w, LH - 2);
-    cx.fillStyle = "rgba(0,0,0,.18)";
-    for (let k = 4; k < LH - 2; k += 5) cx.fillRect(x, y + k, w, 1);   // print layer lines
-    if (top) { cx.fillStyle = "rgba(255,255,255,.15)"; cx.fillRect(x, y, w, 2); }
-  }
-  function draw(){
-    const fg = col("--fg"), ev = col("--ev"), mut = col("--mut"), line = col("--line");
-    cx.clearRect(0,0,W,H);
-    cx.fillStyle = line; cx.fillRect(0, H - 40 + st.cam, W, 2);                     // build plate
-    st.layers.forEach((L, i) => layer(L.x, yOf(i), L.w, i === 0 ? mut : fg, i === st.layers.length-1));
-    st.falls.forEach(f => { cx.globalAlpha = .7; layer(f.x, yOf(f.y) + f.dy, f.w, mut); cx.globalAlpha = 1; });
-    if (st.mode === "play") {
-      const y = yOf(st.layers.length);
-      layer(st.cur.x, y, st.cur.w, ev, true);
-      const nx = st.cur.x + st.cur.w/2;                                           // gantry + nozzle
-      cx.fillStyle = line; cx.fillRect(0, y - 40, W, 3);
-      cx.fillStyle = fg; cx.fillRect(nx - 16, y - 46, 32, 22); cx.beginPath(); cx.moveTo(nx-8, y-24); cx.lineTo(nx+8, y-24); cx.lineTo(nx, y-8); cx.fill();
-    }
-    if (st.layers.length === 1 && st.mode === "play") text("اضغط عشان تثبّت الطبقة", H - 10, 16, mut, 600);
-    if (st.msgT > 0) text(st.msg, 110, st.mode === "over" ? 52 : 36, st.mode === "over" ? fg : ev);
-    if (st.mode === "over") text(`طبعت ${st.s} طبقة. اضغط وجرّب مرة ثانية`, 150, 18, mut, 600);
-  }
-  reset();
-  return { step, draw, tap: drop, hint: "ثبّت كل طبقة فوق اللي قبلها. اللي يطلع برا ينقص، فخلك دقيق." };
-}
-
-function start(kind){
-  game = kind === "stack" ? stackGame() : dotGame();
-  hint.textContent = game.hint;
-  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.g === kind));
-}
-function loop(t){
-  const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
-  if (visible) { game.step(dt); game.draw(); }
-  raf = requestAnimationFrame(loop);
-}
-let visible = false;
-new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: .1 }).observe(cv);
-const stage = $("#stage");
-stage.addEventListener("pointerdown", e => { e.preventDefault(); game.tap(); });
-addEventListener("keydown", e => { if ((e.code === "Space" || e.key === "Enter") && visible && e.target.tagName !== "TEXTAREA" && e.target.tagName !== "BUTTON" && e.target.tagName !== "A") { e.preventDefault(); game.tap(); } });
-document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => start(b.dataset.g)));
-start("dot"); requestAnimationFrame(loop);
-})();
-</script>
+<script src="data.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
